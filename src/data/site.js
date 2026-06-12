@@ -13,6 +13,12 @@ export const SOCIAL = {
   github: "https://github.com/amrinshah",
 };
 
+export const RESUME = {
+  url: "/resume/Amrin_Shah_Resume.pdf",
+  filename: "Amrin_Shah_Resume.pdf",
+  label: "Download Resume",
+};
+
 export const NAV_LINKS = [
   { id: "hero", label: "Home" },
   { id: "about", label: "About" },
@@ -168,7 +174,6 @@ export const PROJECTS = [
     accent: "from-red-600/30 via-red-950/25 to-neutral-900/20",
     status: "Live",
     featured: true,
-    imageFit: "contain",
     theme: "stranger",
   },
 ];

@@ -167,44 +167,32 @@ function ProjectCard({ project, index }) {
 }
 
 function ProjectPreview({ project, isFeatured }) {
-  const isFoodTheme = project.theme === "food";
-  const isStrangerTheme = project.theme === "stranger";
-  const useContainFit =
-    project.imageFit === "contain" || isFoodTheme || isFeatured;
-  const imageObjectClass = useContainFit
-    ? "object-contain object-center"
-    : "object-cover object-top";
-  const previewFrameClass = isFoodTheme
-    ? "border-amber-200/70 bg-gradient-to-br from-amber-50/90 via-orange-50/50 to-rose-50/40 shadow-sm shadow-amber-500/10 dark:border-amber-500/20 dark:from-amber-950/30 dark:via-orange-950/20 dark:to-rose-950/15 dark:shadow-amber-900/20"
-    : isStrangerTheme
-      ? "border-red-900/30 bg-gradient-to-br from-neutral-950 via-red-950/40 to-neutral-900 shadow-sm shadow-red-950/30 dark:border-red-500/20"
-      : "border-border/70 bg-white dark:bg-surface";
-  const previewShellClass = isFoodTheme
-    ? "bg-gradient-to-br from-amber-50/60 via-orange-50/30 to-rose-50/20 dark:from-amber-950/25 dark:via-orange-950/15 dark:to-transparent"
-    : isStrangerTheme
-      ? "bg-gradient-to-br from-neutral-900/90 via-red-950/50 to-neutral-950 dark:from-neutral-950 dark:via-red-950/30 dark:to-neutral-950"
-      : "bg-surface-muted/50";
+  const previewShellClass = "bg-surface-muted/50";
+  const previewFrameClass =
+    "flex h-[220px] w-full items-center justify-center overflow-hidden rounded-xl border border-border/70 bg-white p-2 shadow-sm transition-shadow duration-300 group-hover/card:shadow-md dark:bg-surface sm:h-[240px] md:h-[280px]";
 
   if (project.image) {
+    const previewFrame = (
+      <figure className="group/image m-0 w-full">
+        <div className={previewFrameClass}>
+          <img
+            src={project.image}
+            alt={`${project.title} homepage preview`}
+            className="max-h-full max-w-full object-contain object-center"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </figure>
+    );
+
     if (isFeatured) {
       return (
         <div
           className={`flex min-h-[220px] flex-col border-b border-border md:min-h-0 md:border-b-0 md:border-r ${previewShellClass}`}
         >
-          <div className="flex flex-1 items-center justify-center p-4 sm:p-5 md:p-6">
-            <figure className="group/image m-0 w-full max-w-lg md:max-w-none">
-              <div
-                className={`relative aspect-[16/10] w-full overflow-hidden rounded-xl border shadow-sm transition-shadow duration-300 group-hover/card:shadow-md ${previewFrameClass}`}
-              >
-                <img
-                  src={project.image}
-                  alt={`${project.title} homepage preview`}
-                  className={`absolute inset-0 size-full transition-[transform,filter] duration-500 ease-out group-hover/image:scale-[1.015] group-hover/image:brightness-[1.03] ${imageObjectClass}`}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </figure>
+          <div className="flex flex-1 items-center justify-center p-2 sm:p-3 md:p-4">
+            {previewFrame}
           </div>
         </div>
       );
@@ -212,19 +200,7 @@ function ProjectPreview({ project, isFeatured }) {
 
     return (
       <div className={`border-b border-border p-4 ${previewShellClass}`}>
-        <figure className="group/image m-0 overflow-hidden rounded-xl">
-          <div
-            className={`relative aspect-[16/10] w-full overflow-hidden rounded-xl border shadow-sm transition-shadow duration-300 group-hover/card:shadow-md ${previewFrameClass}`}
-          >
-            <img
-              src={project.image}
-              alt={`${project.title} homepage preview`}
-              className={`absolute inset-0 size-full transition-[transform,filter] duration-500 ease-out group-hover/image:scale-[1.015] group-hover/image:brightness-[1.03] ${imageObjectClass}`}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </figure>
+        {previewFrame}
       </div>
     );
   }

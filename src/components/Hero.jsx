@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { SOCIAL, SITE } from "../data/site.js";
+import { RESUME, SOCIAL, SITE } from "../data/site.js";
 
 const container = {
   hidden: { opacity: 0 },
@@ -84,6 +84,17 @@ export function Hero() {
             >
               Contact Me
             </button>
+            <a
+              href={RESUME.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              download={RESUME.filename}
+              aria-label={`${RESUME.label} — opens PDF in a new tab`}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-accent/40 bg-accent/5 px-6 py-3 text-sm font-semibold text-accent shadow-sm transition hover:border-accent hover:bg-accent/10 hover:shadow-accent/10"
+            >
+              <DownloadIcon />
+              {RESUME.label}
+            </a>
           </motion.div>
 
           <motion.div
@@ -117,6 +128,25 @@ function SocialButton({ href, label, children }) {
     >
       {children}
     </a>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg
+      className="h-4 w-4 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M12 3v12m0 0l4-4m-4 4l-4-4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"
+      />
+    </svg>
   );
 }
 

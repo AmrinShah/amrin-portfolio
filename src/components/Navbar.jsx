@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { NAV_LINKS, SITE } from "../data/site.js";
+import { NAV_LINKS, RESUME, SITE } from "../data/site.js";
 import { useActiveSection } from "../hooks/useActiveSection.js";
 import { ThemeToggle } from "./ThemeToggle.jsx";
 
@@ -78,6 +78,17 @@ export function Navbar() {
               )}
             </a>
           ))}
+          <a
+            href={RESUME.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            download={RESUME.filename}
+            aria-label={`${RESUME.label} — opens PDF in a new tab`}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium text-ink-muted transition hover:text-accent"
+          >
+            <NavDownloadIcon />
+            Resume
+          </a>
         </div>
 
         <div className="flex items-center gap-2">
@@ -122,11 +133,42 @@ export function Navbar() {
                   {link.label}
                 </a>
               ))}
+              <a
+                href={RESUME.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                download={RESUME.filename}
+                aria-label={`${RESUME.label} — opens PDF in a new tab`}
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-ink-muted hover:bg-surface-muted hover:text-accent"
+              >
+                <NavDownloadIcon />
+                Resume
+              </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
     </header>
+  );
+}
+
+function NavDownloadIcon() {
+  return (
+    <svg
+      className="h-3.5 w-3.5 shrink-0"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <path
+        strokeWidth="1.75"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M12 3v12m0 0l4-4m-4 4l-4-4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"
+      />
+    </svg>
   );
 }
 
