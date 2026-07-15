@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const SECTION_IDS = [
   "hero",
   "about",
-  "skills",
+  "tech-stack",
   "projects",
   "experience",
   "contact",

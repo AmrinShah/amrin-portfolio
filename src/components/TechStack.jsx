@@ -2,9 +2,13 @@ import { motion } from "framer-motion";
 import { Section } from "./Section.jsx";
 import { SKILL_GROUPS } from "../data/site.js";
 
-export function Skills() {
+export function TechStack() {
   return (
-    <Section id="skills" subtitle="Skills" title="Tools I build with">
+    <Section
+      id="tech-stack"
+      subtitle="TECH STACK"
+      title="Technologies I Use"
+    >
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {SKILL_GROUPS.map((group, i) => (
           <motion.article
@@ -18,14 +22,21 @@ export function Skills() {
             <span className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-lg text-accent transition group-hover:bg-accent/15">
               {group.icon}
             </span>
-            <h3 className="text-lg font-semibold text-ink">{group.title}</h3>
+
+            <h3 className="text-lg font-semibold text-ink">
+              {group.title}
+            </h3>
+
             <ul className="mt-4 flex flex-1 flex-col gap-2.5">
               {group.items.map((item) => (
                 <li
                   key={item}
                   className="flex items-center gap-2 text-sm text-ink-muted transition group-hover:text-ink"
                 >
-                  <span className="h-1 w-1 shrink-0 rounded-full bg-accent/60" aria-hidden="true" />
+                  <span
+                    className="h-1 w-1 shrink-0 rounded-full bg-accent/60"
+                    aria-hidden="true"
+                  />
                   {item}
                 </li>
               ))}
